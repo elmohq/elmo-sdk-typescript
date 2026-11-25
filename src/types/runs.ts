@@ -180,14 +180,15 @@ export type ListPromptRunsParams = {
   /** Restrict to one model, e.g. `chatgpt`. See `models.list()`. */
   model?: ModelFilter;
   /**
-   * Page number, 1-based.
+   * Page number, 1-based. A value outside the range returns a 400.
    *
    * @default 1
    * @minimum 1
+   * @maximum 9007199254740991
    */
   page?: Page;
   /**
-   * Items per page. Values above the maximum are clamped, not rejected.
+   * Items per page. A value outside the range returns a 400.
    *
    * @default 20
    * @minimum 1

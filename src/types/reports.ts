@@ -41,6 +41,8 @@ export type ReportPromptSnapshot = {
 };
 
 export type ListReportsErrors = {
+  /** Invalid request data */
+  400: ValidationError;
   /** Authentication required */
   401: UnauthorizedError;
   /**
@@ -212,14 +214,15 @@ export type GetReportResponse = GetReportResponses[keyof GetReportResponses];
 
 export type ListReportsParams = {
   /**
-   * Page number, 1-based.
+   * Page number, 1-based. A value outside the range returns a 400.
    *
    * @default 1
    * @minimum 1
+   * @maximum 9007199254740991
    */
   page?: Page;
   /**
-   * Items per page. Values above the maximum are clamped, not rejected.
+   * Items per page. A value outside the range returns a 400.
    *
    * @default 20
    * @minimum 1
@@ -256,7 +259,8 @@ export type CreateReportParams = {
 
 export type GetReportParams = {
   /**
-   * Number of top competitor entities to return in each prompt's mentionsTopK
+   * Number of top competitor entities to return in each prompt's mentionsTopK. A value outside the
+   * range returns a 400.
    *
    * @default 5
    * @minimum 1

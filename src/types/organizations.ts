@@ -8,6 +8,7 @@ import type { Limit } from './shared/limit';
 import type { NotFoundError } from './shared/not-found-error';
 import type { Page } from './shared/page';
 import type { Pagination } from './shared/pagination';
+import type { ValidationError } from './shared/validation-error';
 
 export type Organization = {
   brandCount: number;
@@ -78,6 +79,8 @@ export type OrganizationList = {
 };
 
 export type ListOrganizationsErrors = {
+  /** Invalid request data */
+  400: ValidationError;
   /** Authentication required */
   401: UnauthorizedError;
   /**
@@ -140,14 +143,15 @@ export type GetOrganizationBillingResponses = {
 
 export type ListOrganizationsParams = {
   /**
-   * Page number, 1-based.
+   * Page number, 1-based. A value outside the range returns a 400.
    *
    * @default 1
    * @minimum 1
+   * @maximum 9007199254740991
    */
   page?: Page;
   /**
-   * Items per page. Values above the maximum are clamped, not rejected.
+   * Items per page. A value outside the range returns a 400.
    *
    * @default 20
    * @minimum 1

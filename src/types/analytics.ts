@@ -354,8 +354,8 @@ export type BrandPosition = {
 export type TagsFilter = string;
 
 /**
- * Items per page. Values above the maximum are clamped, not rejected. The default is large enough
- * that most windows fit on the first page.
+ * Items per page. A value outside the range returns a 400. The default is large enough that most
+ * windows fit on the first page.
  *
  * @default 1000
  * @minimum 1
@@ -524,15 +524,16 @@ export type ListBrandCitationDomainsParams = {
   /** Comma-separated prompt tags. Only prompts carrying at least one of them are counted. */
   tags?: TagsFilter;
   /**
-   * Page number, 1-based.
+   * Page number, 1-based. A value outside the range returns a 400.
    *
    * @default 1
    * @minimum 1
+   * @maximum 9007199254740991
    */
   page?: Page;
   /**
-   * Items per page. Values above the maximum are clamped, not rejected. The default is large enough
-   * that most windows fit on the first page.
+   * Items per page. A value outside the range returns a 400. The default is large enough that most
+   * windows fit on the first page.
    *
    * @default 1000
    * @minimum 1
@@ -568,15 +569,16 @@ export type ListBrandCitationURLsParams = {
   /** Comma-separated prompt tags. Only prompts carrying at least one of them are counted. */
   tags?: TagsFilter;
   /**
-   * Page number, 1-based.
+   * Page number, 1-based. A value outside the range returns a 400.
    *
    * @default 1
    * @minimum 1
+   * @maximum 9007199254740991
    */
   page?: Page;
   /**
-   * Items per page. Values above the maximum are clamped, not rejected. The default is large enough
-   * that most windows fit on the first page.
+   * Items per page. A value outside the range returns a 400. The default is large enough that most
+   * windows fit on the first page.
    *
    * @default 1000
    * @minimum 1
@@ -637,15 +639,16 @@ export type GetBrandQueryFanoutParams = {
   /** Comma-separated prompt tags. Only prompts carrying at least one of them are counted. */
   tags?: TagsFilter;
   /**
-   * Page number, 1-based.
+   * Page number, 1-based. A value outside the range returns a 400.
    *
    * @default 1
    * @minimum 1
+   * @maximum 9007199254740991
    */
   page?: Page;
   /**
-   * Items per page. Values above the maximum are clamped, not rejected. The default is large enough
-   * that most windows fit on the first page.
+   * Items per page. A value outside the range returns a 400. The default is large enough that most
+   * windows fit on the first page.
    *
    * @default 1000
    * @minimum 1

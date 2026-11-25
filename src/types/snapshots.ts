@@ -73,7 +73,8 @@ export type GetPromptSnapshotParams = {
   /** End of date range (YYYY-MM-DD) */
   endDate: string;
   /**
-   * Number of top competitor entities to return in mentionsTopK
+   * Number of top competitor entities to return in mentionsTopK. A value outside the range returns
+   * a 400.
    *
    * @default 5
    * @minimum 1
@@ -81,7 +82,7 @@ export type GetPromptSnapshotParams = {
    */
   kMentions?: number;
   /**
-   * Number of top cited URLs to return in citedUrlsTopK
+   * Number of top cited URLs to return in citedUrlsTopK. A value outside the range returns a 400.
    *
    * @default 10
    * @minimum 1

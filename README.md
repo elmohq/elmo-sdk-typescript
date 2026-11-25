@@ -107,7 +107,7 @@ import { Elmo } from '@elmohq/sdk';
 const elmo = new Elmo();
 const result = await elmo.brands.list().result();
 if (!result.ok) {
-  if (result.status === 401) {
+  if (result.status === 400) {
     console.log(result.error.body);
   } else {
     console.log(result.error);
