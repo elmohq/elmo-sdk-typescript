@@ -1,7 +1,7 @@
 import { apiKeyRequirements } from './shared/auth';
 import type { RequestOptions } from './shared/request-options';
 import { ElmoResource } from './shared/resource';
-import { brandIdRule, nameRule } from './shared/rule';
+import { aliasesRule, brandIdRule, nameRule } from './shared/rule';
 import { callPromise, RestCallPromise } from '../internal/core/call-promise';
 import { callable } from '../internal/core/callable';
 import { PagePromise, pages } from '../internal/core/page';
@@ -71,7 +71,7 @@ export const createCompetitorDescriptor = /* @__PURE__ */ callable({
   mediaType: 'application/json',
   method: 'post',
   returns: 'json',
-  rules: [brandIdRule, nameRule],
+  rules: [brandIdRule, nameRule, aliasesRule],
   validators: { response: /* @__PURE__ */ reviving(reviveCompetitor) },
 } as const);
 
@@ -103,7 +103,7 @@ export const updateCompetitorDescriptor = /* @__PURE__ */ callable({
   mediaType: 'application/json',
   method: 'patch',
   returns: 'json',
-  rules: [nameRule],
+  rules: [nameRule, aliasesRule],
   validators: { response: /* @__PURE__ */ reviving(reviveCompetitor) },
 } as const);
 

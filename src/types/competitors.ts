@@ -184,6 +184,7 @@ export type CreateCompetitorParams = {
   /** @minLength 1 */
   name: string;
   domains?: Array<string>;
+  /** @maxItems 50 */
   aliases?: Array<string>;
 };
 
@@ -195,5 +196,6 @@ export type UpdateCompetitorParams = {
   /** @minLength 1 */
   name?: string;
   domains?: Array<string>;
+  /** @maxItems 50 */
   aliases?: Array<string>;
 };

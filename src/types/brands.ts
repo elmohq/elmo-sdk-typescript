@@ -177,9 +177,13 @@ export type CreateBrandParams = {
    * @minItems 1
    */
   domains: Array<string>;
+  /** @maxItems 50 */
   aliases?: Array<string>;
   competitors?: Array<{
-    /** @default [] */
+    /**
+     * @default []
+     * @maxItems 50
+     */
     aliases?: Array<string>;
     /** @default [] */
     domains?: Array<string>;
@@ -226,6 +230,7 @@ export type UpdateBrandParams = {
    * @minItems 1
    */
   domains?: Array<string>;
+  /** @maxItems 50 */
   aliases?: Array<string>;
   /**
    * Whether the brand is sampled at all. **Modifiable only with an instance admin key**: setting it

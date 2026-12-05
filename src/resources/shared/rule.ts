@@ -12,6 +12,12 @@ export const domainsRule: InputRule = {
   of: 'items',
 };
 
+export const aliasesRule: InputRule = {
+  max: 50,
+  name: 'aliases',
+  of: 'items',
+};
+
 export const brandNameRule: InputRule = {
   min: 1,
   name: 'brandName',

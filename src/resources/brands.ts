@@ -3,7 +3,7 @@ import { Opportunities } from './opportunities';
 import { apiKeyRequirements } from './shared/auth';
 import type { RequestOptions } from './shared/request-options';
 import { ElmoResource } from './shared/resource';
-import { brandNameRule, domainsRule, nameRule } from './shared/rule';
+import { aliasesRule, brandNameRule, domainsRule, nameRule } from './shared/rule';
 import { Tags } from './tags';
 import { callPromise, RestCallPromise } from '../internal/core/call-promise';
 import { callable } from '../internal/core/callable';
@@ -116,6 +116,7 @@ export const createBrandDescriptor = /* @__PURE__ */ callable({
     },
     nameRule,
     domainsRule,
+    aliasesRule,
     {
       min: 1,
       name: 'organizationId',
@@ -143,7 +144,7 @@ export const updateBrandDescriptor = /* @__PURE__ */ callable({
   mediaType: 'application/json',
   method: 'patch',
   returns: 'json',
-  rules: [brandNameRule, domainsRule],
+  rules: [brandNameRule, domainsRule, aliasesRule],
   validators: { response: /* @__PURE__ */ reviving(reviveBrand) },
 } as const);
 
