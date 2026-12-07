@@ -354,6 +354,19 @@ export type BrandPosition = {
 export type TagsFilter = string;
 
 /**
+ * Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of
+ * them are counted. A code outside the supported list is a `400`.
+ */
+export type CountriesFilter = string;
+
+/**
+ * Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are
+ * counted. Combined with `countries`, a prompt must match both. A code outside the supported list
+ * is a `400`.
+ */
+export type LanguagesFilter = string;
+
+/**
  * Items per page. A value outside the range returns a 400. The default is large enough that most
  * windows fit on the first page.
  *
@@ -503,6 +516,17 @@ export type GetBrandAnalyticsParams = {
   model?: ModelFilter;
   /** Comma-separated prompt tags. Only prompts carrying at least one of them are counted. */
   tags?: TagsFilter;
+  /**
+   * Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of
+   * them are counted. A code outside the supported list is a `400`.
+   */
+  countries?: CountriesFilter;
+  /**
+   * Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are
+   * counted. Combined with `countries`, a prompt must match both. A code outside the supported list
+   * is a `400`.
+   */
+  languages?: LanguagesFilter;
 };
 
 export type ListBrandCitationDomainsParams = {
@@ -523,6 +547,17 @@ export type ListBrandCitationDomainsParams = {
   model?: ModelFilter;
   /** Comma-separated prompt tags. Only prompts carrying at least one of them are counted. */
   tags?: TagsFilter;
+  /**
+   * Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of
+   * them are counted. A code outside the supported list is a `400`.
+   */
+  countries?: CountriesFilter;
+  /**
+   * Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are
+   * counted. Combined with `countries`, a prompt must match both. A code outside the supported list
+   * is a `400`.
+   */
+  languages?: LanguagesFilter;
   /**
    * Page number, 1-based. A value outside the range returns a 400.
    *
@@ -568,6 +603,17 @@ export type ListBrandCitationURLsParams = {
   model?: ModelFilter;
   /** Comma-separated prompt tags. Only prompts carrying at least one of them are counted. */
   tags?: TagsFilter;
+  /**
+   * Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of
+   * them are counted. A code outside the supported list is a `400`.
+   */
+  countries?: CountriesFilter;
+  /**
+   * Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are
+   * counted. Combined with `countries`, a prompt must match both. A code outside the supported list
+   * is a `400`.
+   */
+  languages?: LanguagesFilter;
   /**
    * Page number, 1-based. A value outside the range returns a 400.
    *
@@ -618,6 +664,17 @@ export type ListBrandPromptPerformanceParams = {
   model?: ModelFilter;
   /** Comma-separated prompt tags. Only prompts carrying at least one of them are counted. */
   tags?: TagsFilter;
+  /**
+   * Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of
+   * them are counted. A code outside the supported list is a `400`.
+   */
+  countries?: CountriesFilter;
+  /**
+   * Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are
+   * counted. Combined with `countries`, a prompt must match both. A code outside the supported list
+   * is a `400`.
+   */
+  languages?: LanguagesFilter;
 };
 
 export type GetBrandQueryFanoutParams = {
@@ -638,6 +695,17 @@ export type GetBrandQueryFanoutParams = {
   model?: ModelFilter;
   /** Comma-separated prompt tags. Only prompts carrying at least one of them are counted. */
   tags?: TagsFilter;
+  /**
+   * Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of
+   * them are counted. A code outside the supported list is a `400`.
+   */
+  countries?: CountriesFilter;
+  /**
+   * Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are
+   * counted. Combined with `countries`, a prompt must match both. A code outside the supported list
+   * is a `400`.
+   */
+  languages?: LanguagesFilter;
   /**
    * Page number, 1-based. A value outside the range returns a 400.
    *

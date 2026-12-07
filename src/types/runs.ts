@@ -18,6 +18,12 @@ export type RunSummary = {
   brandMentioned: boolean;
   citationCount: number;
   competitorsMentioned: Array<string>;
+  /**
+   * The country the provider was asked to answer from. Null where it was told none: a model called
+   * without web search, a provider answering from its own default location, or a run from before
+   * prompts had a country.
+   */
+  country: string | null;
   createdAt: Date;
   id: string;
   model: string;

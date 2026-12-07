@@ -13,6 +13,8 @@ import type { ValidationError } from './shared/validation-error';
 
 export type Brand = {
   aliases: Array<string>;
+  /** The country prompts are asked from unless they set their own. Defaults to `US`. */
+  country: string;
   createdAt: Date;
   /** Sampling cadence override in hours. Null means the plan cadence. */
   delayOverrideHours: number | null;
@@ -26,6 +28,8 @@ export type Brand = {
   enabledModels: Array<string> | null;
   /** User-supplied brand identifier (e.g. "acme") */
   id: string;
+  /** The language prompts are written in unless they set their own. Defaults to `en`. */
+  language: string;
   name: string;
   onboarded: boolean;
   /** The organization that owns this brand and is billed for it. */
@@ -199,6 +203,16 @@ export type CreateBrandParams = {
     value: string;
   }>;
   /**
+   * The country prompts are asked from unless they set their own. ISO 3166-1 alpha-2, from the
+   * supported list in the countries and languages guide. Defaults to `US`.
+   */
+  country?: string;
+  /**
+   * The language prompts are written in unless they set their own. ISO 639-1, from the supported
+   * list in the countries and languages guide. Defaults to `en`.
+   */
+  language?: string;
+  /**
    * Organization to create the brand in.
    *
    * | | Omitted | Present |
@@ -238,4 +252,14 @@ export type UpdateBrandParams = {
    * keeps being billed and no dashboard control does it at any role.
    */
   enabled?: boolean;
+  /**
+   * The brand's default country. ISO 3166-1 alpha-2 country, from the supported list in the
+   * countries and languages guide. Changing it moves every prompt that sets none of its own.
+   */
+  country?: string;
+  /**
+   * The brand's default language. ISO 639-1 language, from the supported list in the countries and
+   * languages guide. Changing it does not translate any prompt.
+   */
+  language?: string;
 };

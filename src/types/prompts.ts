@@ -12,12 +12,23 @@ import type { ValidationError } from './shared/validation-error';
 export type Prompt = {
   /** Brand identifier this prompt belongs to */
   brandId: string;
+  /** The country the prompt is asked from: its own, or the brand's where it sets none. */
+  country: string;
   /** Timestamp when the prompt was created */
   createdAt: Date;
   /** Whether the prompt is currently enabled */
   enabled: boolean;
   /** Unique identifier for the prompt */
   id: string;
+  /** The language the prompt is written in: its own, or the brand's where it sets none. */
+  language: string;
+  /**
+   * Set on a variant: the prompt whose question this one asks in other words. Each variant is
+   * tracked and billed as its own prompt. Null on a prompt that isn't a variant. Variants are one
+   * level deep, and when a parent is disabled or deleted its oldest enabled variant becomes the
+   * parent of the rest.
+   */
+  parentId: string | null;
   /** Models this prompt is tracked on grounded. Each entry spends one premium pairing. */
   premiumModels: Array<string>;
   /** Auto-computed system tags (e.g., 'branded', 'unbranded'). Read-only. */
@@ -199,6 +210,18 @@ export type ListPromptsParams = {
   enabled?: boolean;
   /** Comma-separated tags. A prompt matches if it carries any of them. */
   tags?: string;
+  /** Only the variants of this prompt. */
+  parentId?: string;
+  /**
+   * Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. A prompt matches if it is asked
+   * from any of them. A code outside the supported list is a `400`.
+   */
+  countries?: string;
+  /**
+   * Comma-separated ISO 639-1 language codes, e.g. `en,de`. A prompt matches if it is written in
+   * any of them. A code outside the supported list is a `400`.
+   */
+  languages?: string;
   /** Case-insensitive substring match on prompt text. */
   q?: string;
 };
@@ -218,6 +241,24 @@ export type CreatePromptParams = {
   value: string;
   /** User-defined tags for categorizing this prompt */
   tags?: Array<string>;
+  /**
+   * The id of an existing prompt in the same brand, to add this prompt as a variant of it. Naming a
+   * variant adds this one beside it, under the same parent.
+   */
+  parentId?: string;
+  /**
+   * Country to ask the prompt from. ISO 3166-1 alpha-2 country, from the supported list in the
+   * countries and languages guide. Omit or send null to follow the brand. Each model uses it where
+   * its provider accepts a country.
+   */
+  country?: string | null;
+  /**
+   * Language the prompt is written in. ISO 639-1 language, from the supported list in the countries
+   * and languages guide. Omitted, it is detected from the text when that is clearly not the brand's
+   * language; send null to follow the brand regardless. The text is sent as written; it is not
+   * translated.
+   */
+  language?: string | null;
 };
 
 export type UpdatePromptParams = {
@@ -233,4 +274,20 @@ export type UpdatePromptParams = {
   tags?: Array<string>;
   /** Replaces the prompt's grounded models. Checked against the organization's premium pool. */
   premiumModels?: Array<string>;
+  /**
+   * Makes the prompt a variant of another prompt in the same brand, taking its own variants with
+   * it. Naming one of its own variants swaps the two. Null makes a variant stand on its own.
+   */
+  parentId?: string | null;
+  /**
+   * Country to ask the prompt from. ISO 3166-1 alpha-2 country, from the supported list in the
+   * countries and languages guide. Null follows the brand.
+   */
+  country?: string | null;
+  /**
+   * Language the prompt is written in. ISO 639-1 language, from the supported list in the countries
+   * and languages guide. Null follows the brand. Changing `value` never changes it. The text is not
+   * translated.
+   */
+  language?: string | null;
 };
