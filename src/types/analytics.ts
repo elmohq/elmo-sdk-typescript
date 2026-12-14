@@ -350,7 +350,7 @@ export type BrandPosition = {
   }>;
 };
 
-/** Comma-separated prompt tags. Only prompts carrying at least one of them are counted. */
+/** Comma-separated prompt tags. Only prompts carrying all of them are counted. */
 export type TagsFilter = string;
 
 /**
@@ -514,7 +514,7 @@ export type GetBrandAnalyticsParams = {
   end: WindowEnd;
   /** Restrict to one model, e.g. `chatgpt`. See `models.list()`. */
   model?: ModelFilter;
-  /** Comma-separated prompt tags. Only prompts carrying at least one of them are counted. */
+  /** Comma-separated prompt tags. Only prompts carrying all of them are counted. */
   tags?: TagsFilter;
   /**
    * Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of
@@ -545,7 +545,7 @@ export type ListBrandCitationDomainsParams = {
   end: WindowEnd;
   /** Restrict to one model, e.g. `chatgpt`. See `models.list()`. */
   model?: ModelFilter;
-  /** Comma-separated prompt tags. Only prompts carrying at least one of them are counted. */
+  /** Comma-separated prompt tags. Only prompts carrying all of them are counted. */
   tags?: TagsFilter;
   /**
    * Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of
@@ -601,7 +601,7 @@ export type ListBrandCitationURLsParams = {
   end: WindowEnd;
   /** Restrict to one model, e.g. `chatgpt`. See `models.list()`. */
   model?: ModelFilter;
-  /** Comma-separated prompt tags. Only prompts carrying at least one of them are counted. */
+  /** Comma-separated prompt tags. Only prompts carrying all of them are counted. */
   tags?: TagsFilter;
   /**
    * Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of
@@ -662,7 +662,7 @@ export type ListBrandPromptPerformanceParams = {
   end: WindowEnd;
   /** Restrict to one model, e.g. `chatgpt`. See `models.list()`. */
   model?: ModelFilter;
-  /** Comma-separated prompt tags. Only prompts carrying at least one of them are counted. */
+  /** Comma-separated prompt tags. Only prompts carrying all of them are counted. */
   tags?: TagsFilter;
   /**
    * Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of
@@ -693,7 +693,7 @@ export type GetBrandQueryFanoutParams = {
   end: WindowEnd;
   /** Restrict to one model, e.g. `chatgpt`. See `models.list()`. */
   model?: ModelFilter;
-  /** Comma-separated prompt tags. Only prompts carrying at least one of them are counted. */
+  /** Comma-separated prompt tags. Only prompts carrying all of them are counted. */
   tags?: TagsFilter;
   /**
    * Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of

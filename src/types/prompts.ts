@@ -208,7 +208,7 @@ export type ListPromptsParams = {
   limit?: number;
   /** Only prompts with this tracking state. */
   enabled?: boolean;
-  /** Comma-separated tags. A prompt matches if it carries any of them. */
+  /** Comma-separated tags. A prompt matches only if it carries all of them. */
   tags?: string;
   /** Only the variants of this prompt. */
   parentId?: string;
